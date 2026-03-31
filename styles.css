@@ -1,0 +1,394 @@
+/* stylesheet for fruit grove - colors are in :root so i can change them in one place */
+
+:root {
+  --bg: #f6f3ee;
+  --surface: #fefffc;
+  --surface-muted: #eef6ef;
+  --text: #1a2f1f;
+  --muted: #5c6f62;
+  --accent: #e07a2b;
+  --accent-soft: rgba(224, 122, 43, 0.15);
+  --border: rgba(26, 47, 31, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 28px rgba(26, 47, 31, 0.08);
+  --shadow-sm: 0 2px 10px rgba(26, 47, 31, 0.06);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --focus: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent);
+  --max-width: 1100px;
+  /* header background pic - can swap for a file in /images if you want */
+  --header-bg-image: url("https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=2000&q=80");
+}
+
+/* reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* header has a photo + white overlay so text is readable */
+.site-header {
+  position: relative;
+  background-color: var(--surface-muted);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(246, 243, 238, 0.88) 0%,
+      rgba(238, 246, 239, 0.92) 45%,
+      rgba(246, 243, 238, 0.96) 100%
+    ),
+    var(--header-bg-image);
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--border);
+}
+
+/* title area */
+.site-header__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 1.75rem;
+}
+
+.site-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.site-title__mark {
+  margin-right: 0.35rem;
+}
+
+.site-tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+/* main content column */
+.main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* toolbar goes side by side on bigger screens */
+@media (min-width: 640px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 1.25rem;
+  }
+
+  .field--sort {
+    flex: 0 0 220px;
+  }
+
+  .field:not(.field--sort) {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.field__input,
+.field__select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__input--search {
+  padding-left: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235c6f62' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.75rem 50%;
+  background-size: 1.15rem 1.15rem;
+}
+
+.field__input:hover,
+.field__select:hover {
+  border-color: rgba(26, 47, 31, 0.22);
+}
+
+.field__input:focus,
+.field__select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm), var(--focus);
+}
+
+/* status line under search */
+.status {
+  min-height: 1.5rem;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.results {
+  min-height: 8rem;
+}
+
+.results[aria-busy="true"] {
+  pointer-events: none;
+}
+
+/* responsive grid - more columns on wide screens */
+.card-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 520px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 860px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* each fruit row */
+.card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-height: 7.5rem;
+}
+
+/* emoji box on the left */
+.card__media {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__media--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card__title {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.card__meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* nutrition facts in 2 cols */
+.card__nutrition {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.card__nutrition dt {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.card__nutrition dd {
+  margin: 0;
+  font-variant-numeric:   tabular-nums;
+}
+
+/* centered msg when empty or error */
+.message {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  color: var(--muted);
+}
+
+.message--error {
+  color: #8b2942;
+  border-color: rgba(139, 41, 66, 0.25);
+  background: #fff5f7;
+}
+
+/* loading state - skeleton cards + spinner */
+.results.is-loading .card-grid {
+  pointer-events: none;
+}
+
+.skeleton-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  min-height: 7.5rem;
+}
+
+.skeleton-block {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 0%,
+    #e8efe9 45%,
+    var(--surface-muted) 90%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.skeleton-card__thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+}
+
+.skeleton-card__thumb--spin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.skeleton-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 3px solid rgba(224, 122, 43, 0.2);
+  border-top-color: var(--accent);
+  animation: skeleton-spin 0.7s linear infinite;
+}
+
+@keyframes skeleton-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton-card__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.skeleton-line {
+  height: 0.75rem;
+}
+
+.skeleton-line--short {
+  width: 55%;
+}
+
+.skeleton-line--medium {
+  width: 80%;
+}
+
+.skeleton-line--tiny {
+  height: 0.55rem;
+  width: 40%;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

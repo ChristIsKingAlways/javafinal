@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fruit Grove — Nutrition from Fruityvice</title>
+    <!-- my styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- top of page -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <h1 class="site-title"><span class="site-title__mark" aria-hidden="true">🍊</span> Fruit Grove</h1>
+        <p class="site-tagline">Browse fruits and nutrition facts (per 100g).</p>
+      </div>
+    </header>
+
+    <!-- search + sort + where js puts the cards -->
+    <main class="main">
+      <div class="toolbar">
+        <div class="field">
+          <label class="field__label" for="search">Search fruits</label>
+          <input
+            type="search"
+            id="search"
+            class="field__input field__input--search"
+            placeholder="Try apple, berry, citrus…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="field field--sort">
+          <label class="field__label" for="sort">Sort by</label>
+          <select id="sort" class="field__select">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="calories-asc">Calories (low → high)</option>
+            <option value="calories-desc">Calories (high → low)</option>
+            <option value="sugar-asc">Sugar (low → high)</option>
+            <option value="sugar-desc">Sugar (high → low)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- shows "showing x fruits" -->
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <section
+        id="results"
+        class="results"
+        role="region"
+        aria-label="Fruit search results"
+        aria-busy="true"
+      ></section>
+    </main>
+
+    <!-- all the javascript is in app.js -->
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
