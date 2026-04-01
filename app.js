@@ -3,11 +3,13 @@
  * https://www.omdbapi.com/
  */
 
-// --- OMDb API (base URL + your key) ---
+// --- OMDb API (base URL + key) ---
 const OMDB_API_KEY = "b829a766";
 const OMDB_BASE = "https://www.omdbapi.com/";
 const SKELETON_COUNT = 6;
 const SEARCH_DEBOUNCE_MS = 350;
+/** Shown on first load so the page isn’t empty — change to any title you like. */
+const DEFAULT_STARTUP_QUERY = "Batman";
 
 const resultsEl = document.getElementById("results");
 const statusEl = document.getElementById("status");
@@ -230,8 +232,6 @@ sortSelect.addEventListener("change", () => {
   if (lastSearch.length) applySortAndDraw();
 });
 
-showMessage(
-  "",
-  "Type a movie or TV show name and pause — results come from OMDb.",
-);
-setStatus("");
+// First paint: fill the page with a default OMDb search (not an empty state)
+searchInput.value = DEFAULT_STARTUP_QUERY;
+void runSearch();
