@@ -1,26 +1,26 @@
-/* stylesheet for fruit grove - colors are in :root so i can change them in one place */
+/* ReelFind — dark cinema / marquee theme (OMDb movie search) */
 
 :root {
-  --bg: #f6f3ee;
-  --surface: #fefffc;
-  --surface-muted: #eef6ef;
-  --text: #1a2f1f;
-  --muted: #5c6f62;
-  --accent: #e07a2b;
-  --accent-soft: rgba(224, 122, 43, 0.15);
-  --border: rgba(26, 47, 31, 0.12);
-  --radius: 12px;
+  --bg: #0a0a0f;
+  --bg-elevated: #12121a;
+  --surface: #16161f;
+  --surface-hover: #1c1c28;
+  --text: #f0ece4;
+  --muted: #8a8599;
+  --accent: #e8c547;
+  --accent-dim: rgba(232, 197, 71, 0.12);
+  --border: rgba(240, 236, 228, 0.08);
+  --glow: 0 0 40px rgba(232, 197, 71, 0.06);
+  --radius: 14px;
   --radius-sm: 8px;
-  --shadow: 0 8px 28px rgba(26, 47, 31, 0.08);
-  --shadow-sm: 0 2px 10px rgba(26, 47, 31, 0.06);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --focus: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
   --max-width: 1100px;
-  /* header background pic - can swap for a file in /images if you want */
-  --header-bg-image: url("https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=2000&q=80");
+  --header-image: linear-gradient(135deg, #1a1025 0%, #0a1628 50%, #0f0a12 100%);
 }
 
-/* reset-ish */
 *,
 *::before,
 *::after {
@@ -38,53 +38,54 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* header has a photo + white overlay so text is readable */
 .site-header {
   position: relative;
-  background-color: var(--surface-muted);
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(246, 243, 238, 0.88) 0%,
-      rgba(238, 246, 239, 0.92) 45%,
-      rgba(246, 243, 238, 0.96) 100%
-    ),
-    var(--header-bg-image);
-  background-size: cover;
-  background-position: center 40%;
-  background-repeat: no-repeat;
+  background: var(--header-image);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--glow);
 }
 
-/* title area */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, var(--bg) 100%);
+  pointer-events: none;
+}
+
 .site-header__inner {
   position: relative;
   z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 1.75rem;
+  padding: 2rem 1.25rem 2.25rem;
+}
+
+.site-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .site-title {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.5rem, 4vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.85rem, 5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--text);
-}
-
-.site-title__mark {
-  margin-right: 0.35rem;
+  text-shadow: 0 0 60px rgba(232, 197, 71, 0.15);
 }
 
 .site-tagline {
   margin: 0;
   font-size: 0.95rem;
   color: var(--muted);
-  max-width: 36rem;
+  max-width: 28rem;
 }
 
-/* main content column */
 .main {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -98,7 +99,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* toolbar goes side by side on bigger screens */
 @media (min-width: 640px) {
   .toolbar {
     flex-direction: row;
@@ -123,10 +123,10 @@ body {
 }
 
 .field__label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--muted);
 }
 
@@ -146,15 +146,16 @@ body {
 
 .field__input--search {
   padding-left: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235c6f62' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238a8599' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 0.75rem 50%;
-  background-size: 1.15rem 1.15rem;
+  background-size: 1.1rem 1.1rem;
 }
 
 .field__input:hover,
 .field__select:hover {
-  border-color: rgba(26, 47, 31, 0.22);
+  border-color: rgba(240, 236, 228, 0.14);
+  background-color: var(--surface-hover);
 }
 
 .field__input:focus,
@@ -164,7 +165,6 @@ body {
   box-shadow: var(--shadow-sm), var(--focus);
 }
 
-/* status line under search */
 .status {
   min-height: 1.5rem;
   margin: 0 0 1rem;
@@ -180,113 +180,103 @@ body {
   pointer-events: none;
 }
 
-/* responsive grid - more columns on wide screens */
 .card-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 480px) {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
 }
 
-/* each fruit row */
 .card {
   display: flex;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  min-height: 7.5rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-/* emoji box on the left */
-.card__media {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 197, 71, 0.2);
 }
 
-.card__media img {
+.card__poster {
+  aspect-ratio: 2 / 3;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.card__poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.card__media--empty {
+.card__poster--empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
-  line-height: 1;
+  font-size: 2.5rem;
+  color: var(--muted);
   user-select: none;
 }
 
 .card__body {
-  flex: 1;
-  min-width: 0;
+  padding: 0.85rem 1rem 1rem;
 }
 
 .card__title {
-  margin: 0 0 0.2rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card__meta {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-size: 0.8rem;
   color: var(--muted);
-  line-height: 1.35;
 }
 
-/* nutrition facts in 2 cols */
-.card__nutrition {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.25rem 0.75rem;
-  font-size: 0.78rem;
-  color: var(--text);
+.card__type {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-radius: 4px;
 }
 
-.card__nutrition dt {
-  margin: 0;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.card__nutrition dd {
-  margin: 0;
-  font-variant-numeric:   tabular-nums;
-}
-
-/* centered msg when empty or error */
 .message {
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.25rem;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -296,92 +286,63 @@ body {
 }
 
 .message--error {
-  color: #8b2942;
-  border-color: rgba(139, 41, 66, 0.25);
-  background: #fff5f7;
+  color: #f0a8a8;
+  border-color: rgba(240, 168, 168, 0.25);
+  background: rgba(80, 30, 30, 0.35);
 }
 
-/* loading state - skeleton cards + spinner */
 .results.is-loading .card-grid {
   pointer-events: none;
 }
 
 .skeleton-card {
   display: flex;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  min-height: 7.5rem;
 }
 
-.skeleton-block {
-  border-radius: var(--radius-sm);
+.skeleton-poster {
+  aspect-ratio: 2 / 3;
   background: linear-gradient(
     90deg,
-    var(--surface-muted) 0%,
-    #e8efe9 45%,
-    var(--surface-muted) 90%
+    var(--bg-elevated) 0%,
+    #252532 45%,
+    var(--bg-elevated) 90%
   );
   background-size: 200% 100%;
-  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+  animation: skeleton-shimmer 1.1s ease-in-out infinite;
 }
 
-.skeleton-card__thumb {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-}
-
-.skeleton-card__thumb--spin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-muted);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.skeleton-spinner {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 3px solid rgba(224, 122, 43, 0.2);
-  border-top-color: var(--accent);
-  animation: skeleton-spin 0.7s linear infinite;
-}
-
-@keyframes skeleton-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.skeleton-card__lines {
-  flex: 1;
+.skeleton-lines {
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding-top: 0.25rem;
 }
 
 .skeleton-line {
-  height: 0.75rem;
+  height: 0.7rem;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    #252532 45%,
+    var(--bg-elevated) 90%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.1s ease-in-out infinite;
 }
 
 .skeleton-line--short {
-  width: 55%;
+  width: 45%;
 }
 
 .skeleton-line--medium {
-  width: 80%;
-}
-
-.skeleton-line--tiny {
-  height: 0.55rem;
-  width: 40%;
+  width: 85%;
 }
 
 @keyframes skeleton-shimmer {
@@ -390,5 +351,30 @@ body {
   }
   100% {
     background-position: -100% 0;
+  }
+}
+
+.skeleton-spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.skeleton-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.65s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
